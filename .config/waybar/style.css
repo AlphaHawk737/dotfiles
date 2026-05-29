@@ -1,0 +1,62 @@
+@import "colors.css";
+
+* {
+    font-family: "Rubik", "JetBrainsMono Nerd Font Propo", "Noto Sans CJK JP", "Noto Sans CJK RU";
+    font-size: 13px;
+    border: none;
+}
+
+/* Main bar */
+window#waybar {
+    background: rgba(10, 5, 20, 0.35);  /* lower = more blur visible */
+    border-bottom: 1px solid rgba(255, 121, 198, 0.25);
+    padding: 4px 10px;
+    box-shadow: 0 0 12px rgba(255, 121, 198, 0.2);
+
+}
+
+/* Workspaces */
+
+#workspaces button {
+    padding: 2px 10px;
+    margin: 4px;
+
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.1);
+
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover */
+#workspaces button:hover {
+    background: rgba(255, 121, 198, 1);
+}
+
+/* Active */
+#workspaces button.active {
+    background: rgba(255, 121, 198, 0.35);
+    color: white;
+
+    box-shadow: 0 0 10px rgba(255, 121, 198, 0.6);
+}
+
+
+/* Window title */
+#window {
+    color: @on_surface;
+    font-weight: bold;
+}
+
+/* Modules */
+#clock, #network, #pulseaudio, #tray, #battery {
+    padding: 0 10px;
+    margin: 0 4px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+
+
+
+

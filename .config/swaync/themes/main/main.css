@@ -1,0 +1,632 @@
+/* Make the root GTK window surface transparent
+   so the compositor can render blur behind it */
+window {
+    background: transparent;
+    background-color: transparent;
+}
+
+
+
+/* ==========================================
+   KEYFRAME ANIMATIONS
+========================================== */
+
+@keyframes cc-reveal {
+    from { transform: translateX(18px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes notif-in {
+    from { transform: translateY(-8px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes popup-in {
+    from { transform: translateX(28px); opacity: 0; }
+    to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes fade-up {
+    from { transform: translateY(5px); opacity: 0; }
+    to   { transform: translateY(0);   opacity: 1; }
+}
+
+@keyframes header-in {
+    from { opacity: 0; transform: translateY(-3px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==========================================
+   GLOBAL FOCUS RING SUPPRESSION
+========================================== */
+
+*:focus,
+*:focus-visible,
+*:focus-within {
+    outline: none;
+    box-shadow: none;
+}
+
+button:focus,
+button:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.notification-row:focus,
+.notification-row *:focus,
+.notification-default-action:focus,
+.notification-default-action:focus-visible,
+.notification:focus,
+.notification-background:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+.widget-dnd switch:focus,
+.widget-dnd switch:focus-visible {
+    outline: none;
+    box-shadow: none;
+}
+
+scale:focus,
+scale slider:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+
+/* ==========================================
+   CONTROL CENTER SHELL
+   Keep bg semi-transparent so Hyprland's
+   window blur shows through the panel.
+   Add in hyprland.conf:
+     windowrulev2 = blur, class:^(swaync)$
+     windowrulev2 = ignorezero, class:^(swaync)$
+========================================== */
+
+.control-center {
+    background: rgba(14, 9, 26, 0.55);
+    border-radius: 24px;
+    border: 1px solid rgba(255, 122, 198, 0.12);
+    padding: 0 14px 14px 14px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    min-width: 300px;
+    max-width: 300px;
+    animation: cc-reveal 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* ==========================================
+   HEADER  (option A + C)
+   Accent bar at the top + system identity label
+========================================== */
+
+/* The revealer wrapping the label widget
+   bleeds into the panel padding to form
+   the top accent strip */
+.control-center > box > revealer:first-child {
+    background: linear-gradient(
+        to bottom,
+        rgba(255, 122, 198, 0.08),
+        transparent
+    );
+    border-top: 1.5px solid rgba(255, 122, 198, 0.30);
+    border-radius: 24px 24px 0 0;
+    margin: 0 -14px;
+    padding: 10px 14px 8px 14px;
+    animation: header-in 350ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The "aarnav  ·  arch" text */
+.control-center > box > revealer:first-child label {
+    color: rgba(255, 200, 230, 0.50);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   MPRIS  –  no box, blends into panel
+   Transport buttons: slim, transparent
+========================================== */
+
+.widget-mpris {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 0 14px 0;
+    margin-bottom: 4px;
+    /* subtle separator below */
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    animation: fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.widget-mpris-player {
+    padding: 0;
+}
+
+/* Album art */
+.widget-mpris image {
+    min-width: 68px;
+    min-height: 68px;
+    max-width: 68px;
+    max-height: 68px;
+    border-radius: 12px;
+}
+
+/* Track title */
+.widget-mpris-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: rgba(255, 255, 255, 0.92);
+    margin-bottom: 1px;
+}
+
+/* Artist */
+.widget-mpris-subtitle {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.44);
+    margin-bottom: 8px;
+}
+
+/* Progress track */
+.widget-mpris scale trough {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 100px;
+    min-height: 2px;
+}
+
+/* Progress fill */
+.widget-mpris scale trough highlight {
+    background: linear-gradient(to right, #b96cf0, #ff7ac6);
+    border-radius: 100px;
+}
+
+/* Progress thumb */
+.widget-mpris scale slider {
+    background: rgba(255, 255, 255, 0.80);
+    min-width: 7px;
+    min-height: 7px;
+    border-radius: 100px;
+    border: none;
+    box-shadow: none;
+}
+
+/* Transport buttons — icon-only, no box */
+.widget-mpris button {
+    min-width: 28px;
+    min-height: 28px;
+    max-width: 34px;
+    max-height: 34px;
+    padding: 4px;
+    border-radius: 100px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.widget-mpris button:hover {
+    background: rgba(255, 122, 198, 0.12);
+    color: rgba(255, 255, 255, 0.90);
+}
+
+/* fast press */
+.widget-mpris button:active {
+    background: rgba(255, 122, 198, 0.20);
+    transform: scale(0.86);
+    transition: transform 55ms ease, background 55ms ease;
+}
+
+/* springy release */
+.widget-mpris button:not(:active) {
+    transform: scale(1);
+    transition: transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 140ms ease,
+                color 140ms ease;
+}
+
+
+/* ==========================================
+   DND  –  mock style: lighter, less heavy
+========================================== */
+
+.widget-dnd {
+    background: rgba(42, 30, 70, 0.40);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    padding: 12px 16px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    animation: fade-up 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background 200ms ease;
+}
+
+.widget-dnd:hover {
+    background: rgba(52, 38, 84, 0.78);
+}
+
+.widget-dnd > box > label {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 13px;
+}
+
+/* switch track */
+.widget-dnd switch {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 100px;
+    border: none;
+    min-width: 44px;
+    min-height: 24px;
+    transition: background 220ms ease;
+}
+
+.widget-dnd switch:checked {
+    background: linear-gradient(to right, #c97aff, #ff7ac6);
+}
+
+.widget-dnd switch slider {
+    background: #fff;
+    border-radius: 100px;
+    min-width: 20px;
+    min-height: 20px;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45);
+}
+
+
+/* ==========================================
+   NOTIFICATION TITLE ROW
+========================================== */
+
+.widget-title {
+    color: #ff7ac6;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    animation: fade-up 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.widget-title button {
+    border: none;
+    border-radius: 8px;
+    background: rgba(255, 122, 198, 0.10);
+    color: #ff7ac6;
+    font-size: 11px;
+    padding: 4px 10px;
+    transition: background 150ms ease;
+}
+
+.widget-title button:hover {
+    background: rgba(255, 122, 198, 0.22);
+}
+
+.widget-title button:active {
+    transform: scale(0.93);
+    transition: transform 55ms ease;
+}
+
+.widget-title button:not(:active) {
+    transform: scale(1);
+    transition: transform 170ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 150ms ease;
+}
+
+
+/* ==========================================
+   NOTIFICATIONS
+========================================== */
+
+.widget-notifications {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    min-height: 0;
+    max-height: 200px;
+}
+
+.widget-notifications scrolledwindow {
+    background: transparent;
+}
+
+.widget-notifications scrolledwindow undershoot.bottom {
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(14, 9, 26, 0.80)
+    );
+}
+
+.widget-notifications scrollbar {
+    background: transparent;
+    opacity: 0;
+    min-width: 0;
+}
+
+.notification-row {
+    background: transparent;
+    padding: 0;
+    margin: 0 0 6px 0;
+    border: none;
+    animation: notif-in 220ms cubic-bezier(0.34, 1.3, 0.64, 1);
+}
+
+.notification-group {
+    background: transparent;
+}
+
+.notification {
+    background: rgba(38, 28, 66, 0.80);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 10px 12px;
+    box-shadow: none;
+    transition: background 180ms ease, border-color 180ms ease;
+}
+
+.notification:hover {
+    background: rgba(50, 38, 84, 0.90);
+    border-color: rgba(255, 122, 198, 0.14);
+}
+
+.notification-content,
+.notification-default-action,
+.notification-background,
+.notification-action-wrapper {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+.notification-default-action:hover,
+.notification-default-action:active,
+.notification-default-action:checked {
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+}
+
+.notification image {
+    border-radius: 8px;
+}
+
+.notification-summary {
+    font-weight: bold;
+    color: #fff;
+    font-size: 13px;
+}
+
+.notification-body {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 11px;
+    margin-top: 2px;
+}
+
+.time {
+    color: rgba(255, 255, 255, 0.30);
+    font-size: 10px;
+}
+
+.notification-close-button {
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    color: rgba(255, 255, 255, 0.38);
+    min-width: 20px;
+    min-height: 20px;
+    transition: background 150ms ease, color 150ms ease;
+}
+
+.notification-close-button:hover {
+    background: rgba(255, 80, 80, 0.16);
+    color: rgba(255, 130, 130, 0.88);
+}
+
+.notification-close-button:active {
+    transform: scale(0.86);
+    transition: transform 55ms ease;
+}
+
+.notification-close-button:not(:active) {
+    transform: scale(1);
+    transition: transform 170ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.notification-action {
+    background: rgba(255, 122, 198, 0.08);
+    border: none;
+    border-radius: 8px;
+    color: #ff7ac6;
+    font-size: 11px;
+    padding: 4px 10px;
+    margin-top: 6px;
+    transition: background 150ms ease;
+}
+
+.notification-action:hover {
+    background: rgba(255, 122, 198, 0.18);
+}
+
+.widget-notifications .widget-label {
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.22);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   VOLUME
+========================================== */
+
+.widget-volume,
+.widget-microphone {
+    background: rgba(30, 22, 54, 0.45);
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px 14px;
+    margin-top: 10px;
+    animation: fade-up 340ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background 200ms ease;
+}
+
+.widget-volume:hover,
+.widget-microphone:hover {
+    background: rgba(40, 30, 68, 0.85);
+}
+
+.widget-volume > box > label,
+.widget-microphone > box > label {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 15px;
+    margin-right: 10px;
+    min-width: 20px;
+}
+
+.widget-volume scale trough,
+.widget-microphone scale trough {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 100px;
+    min-height: 4px;
+}
+
+.widget-volume scale trough highlight,
+.widget-microphone scale trough highlight {
+    background: linear-gradient(to right, #b96cf0, #ff7ac6);
+    border-radius: 100px;
+}
+
+.widget-volume scale slider,
+.widget-microphone scale slider {
+    background: #fff;
+    min-width: 13px;
+    min-height: 13px;
+    border-radius: 100px;
+    border: none;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 120ms ease;
+}
+
+.widget-volume scale slider:hover,
+.widget-microphone scale slider:hover {
+    transform: scale(1.15);
+}
+
+.widget-volume.muted scale trough highlight,
+.widget-microphone.muted scale trough highlight {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.widget-volume.muted > box > label,
+.widget-microphone.muted > box > label {
+    color: rgba(255, 255, 255, 0.28);
+}
+
+
+/* ==========================================
+   QUICK ACTION BUTTONS GRID
+   Two-line labels: icon glyph + text below.
+   In config.json, labels are "icon\nText"
+   — GTK renders the \n as a real line break.
+========================================== */
+
+.widget-buttons-grid {
+    margin-top: 10px;
+    animation: fade-up 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.widget-buttons-grid flowboxchild {
+    margin: 3px;
+}
+
+.widget-buttons-grid button {
+    /* tall enough for icon + label line */
+    min-width: 80px;
+    min-height: 76px;
+    border: none;
+    border-radius: 16px;
+    background: rgba(170, 120, 255, 0.12);
+    transition: background 180ms ease;
+}
+
+.widget-buttons-grid button:hover {
+    background: rgba(255, 122, 198, 0.17);
+}
+
+.widget-buttons-grid button:checked {
+    background: linear-gradient(
+        135deg,
+        rgba(201, 122, 255, 0.55),
+        rgba(255, 122, 198, 0.55)
+    );
+}
+
+/* muted buttons – show red tint */
+.widget-buttons-grid button.active {
+    background: rgba(255, 80, 100, 0.35);
+}
+
+/* press */
+.widget-buttons-grid button:active {
+    transform: scale(0.91);
+    background: rgba(255, 122, 198, 0.24);
+    transition: transform 55ms ease, background 55ms ease;
+}
+
+/* release */
+.widget-buttons-grid button:not(:active) {
+    transform: scale(1);
+    transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                background 180ms ease;
+}
+
+/* icon + text label inside each button */
+.widget-buttons-grid button label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 180ms ease;
+}
+
+.widget-buttons-grid button:hover label {
+    color: rgba(255, 255, 255, 0.94);
+}
+
+.widget-buttons-grid button:checked label {
+    color: #fff;
+}
+
+
+/* ==========================================
+   FLOATING NOTIFICATION POPUP
+========================================== */
+
+.floating-notifications {
+    background: transparent;
+}
+
+.floating-notifications .notification-row {
+    animation: popup-in 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.floating-notifications .notification-row .notification {
+    background: rgba(20, 13, 40, 0.94);
+    border: 1px solid rgba(255, 122, 198, 0.16);
+    border-radius: 18px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.50);
+    transition: background 180ms ease;
+}
+
+.floating-notifications .notification-summary {
+    font-weight: bold;
+    color: #fff;
+    font-size: 13px;
+}
+
+.floating-notifications .notification-body {
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 12px;
+}
